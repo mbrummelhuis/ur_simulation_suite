@@ -1,7 +1,7 @@
-name: ursim-suite
+name: ursim_suite
 services:
-  ursim-service:
-    container_name: ursim-container
+  ursim_service:
+    container_name: ursim_container
     build:
       context: .
       dockerfile: Dockerfile
@@ -9,7 +9,6 @@ services:
         - POLYSCOPE=${POLYSCOPE}
     volumes:
       - ./programs:/ursim/programs
-      - ./urcaps:/urcaps
     ports:
       - 29999:29999
       - 6080:6080
@@ -20,6 +19,17 @@ services:
     environment:
       - ROBOT_MODEL=${ROBOT_MODEL}
       - TZ=${TIMEZONE}
-  robodk-service:
-    container_name: robodk-container
-    image: robodk/robodk
+  # robodk_service:
+  #   container_name: robodk-container
+  #   image: robodk/robodk
+    networks:
+      ur_network:
+        ipv4_address: 192.168.56.101
+
+networks:
+  ur_network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 192.168.56.0/24 
+          gateway: 192.168.56.1

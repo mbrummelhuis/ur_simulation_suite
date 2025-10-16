@@ -3,3 +3,5 @@
 **.bak**
 **.txt**
 **.urp**
+# ignore downloaded urcap plugin
+**.urcap**
